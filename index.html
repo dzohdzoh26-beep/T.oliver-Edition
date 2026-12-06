@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T.Oliver | Éditions Privées — Poésie & Littérature</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts : Playfair Display & Lora pour l'élégance éditoriale -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configuration Tailwind personnalisée -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F8F4EC',
+                            200: '#EFE6D5',
+                            300: '#E2D2B5',
+                        },
+                        ink: {
+                            900: '#161513',
+                            800: '#24221F',
+                            700: '#3D3A35',
+                            500: '#6E6960',
+                        },
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#B89128',
+                            600: '#9A761B',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        body: ['"Lora"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Styles raffinés et animations douces */
+        body {
+            background-color: #FDFBF7;
+            color: #161513;
+            font-family: 'Lora', serif;
+            overflow-x: hidden;
+        }
+        
+        .paper-texture {
+            background-image: radial-gradient(#E2D2B5 0.5px, transparent 0.5px), radial-gradient(#E2D2B5 0.5px, #FDFBF7 0.5px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+
+        .gold-border {
+            border: 1px solid rgba(184, 145, 40, 0.35);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #9A761B 0%, #D4AF37 50%, #9A761B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-paywall {
+            background: rgba(253, 251, 247, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Animation d'apparition */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.7s ease-out forwards;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8F4EC;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="paper-texture antialiased selection:bg-gold-400/30 selection:text-ink-900">
+
+    <!-- ===================================================================== -->
+    <!-- CONFIGURATION AUTEUR & STUDIO EN LIGNE (Modifiez ici ou en ligne)    -->
+    <!-- ===================================================================== -->
+    <script>
+        const AUTHOR_CONFIG = {
+            name: "T.Oliver",
+            whatsappNumber: "2290143749467",
+            mtnMomoNumber: "0167768617",
+            celtisCashNumber: "0143749467",
+            vipPrice: "5 000 FCFA",
+            bookPrice: "5 000 FCFA",
+            poemUnitPrice: "500 FCFA",
+            customPoemPrice: "1 000 FCFA",
+            poemBundlePrice: "5 000 FCFA",
+            // Codes d'accès valides que vous distribuez après paiement ou approbation
+            validAccessCodes: [
+                "TOLIVER2026", "VIP-OLIVER", "LECTEUR-OR", "T.OLIVEE", "DZOH",
+                "MONLIVRE", "JESSSAIS", "OLIVERA", "GISELLE", "CARMELLE",
+                "MERVEILLE", "INÉDIT"
+            ],
+            // Paramètres d'écriture continue en ligne
+            writingSettings: {
+                defaultGenre: "poem", // "poem" | "work" | "collection"
+                autoSaveLocal: true,
+                defaultSignature: "— T.Oliver",
+                defaultPriceByType: {
+                    poem: "500 FCFA",
+                    work: "5 000 FCFA",
+                    collection: "5 000 FCFA"
+                }
+            }
+        };
+    </script>
+
+    <!-- ===================================================================== -->
+    <!-- NOTIFICATION TOAST (Remplace alert() de manière élégante)             -->
+    <!-- ===================================================================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- ===================================================================== -->
+    <!-- BARRE DE NAVIGATION SUPÉRIEURE                                        -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Signature T.Oliver -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-ink-900 text-gold-400 flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
+                    T.O
+                </div>
+                <div>
+                    <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-ink-900 block leading-none">T.Oliver</span>
+                    <span class="font-sans text-[10px] uppercase tracking-[0.2em] text-gold-600 font-medium">Cabinet Littéraire</span>
+                </div>
+            </a>
+
+            <!-- Statut d'accès & Navigation -->
+            <div class="flex items-center gap-3 sm:gap-6">
+                <nav id="unlocked-nav" class="hidden md:flex items-center gap-6 font-sans text-sm font-medium text-ink-700">
+                    <a href="#atelier-ecriture" class="hover:text-gold-600 transition-colors">Atelier</a>
+                    <a href="#livre-vedette" class="hover:text-gold-600 transition-colors">Le Manuscrit</a>
+                    <a href="#galerie-poemes" class="hover:text-gold-600 transition-colors">Poèmes & Recueils</a>
+                    <a href="#espace-monetisation" class="hover:text-gold-600 transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-coins text-gold-500 text-xs"></i> Revenus & Clics
+                    </a>
+                </nav>
+
+                <!-- Badge Statut Cercle Privé -->
+                <div id="access-badge" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-cream-200/80 border border-gold-500/30 text-xs font-sans font-medium text-ink-800">
+                    <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                    <span id="status-text">Accès Restreint</span>
+                </div>
+
+                <!-- Bouton Verrouiller / Déverrouiller -->
+                <button id="header-lock-btn" onclick="scrollToGate()" class="px-3.5 py-2 rounded-full bg-ink-900 hover:bg-ink-800 text-cream-50 font-sans text-xs font-medium transition-all shadow-sm flex items-center gap-2">
+                    <i class="fa-solid fa-key text-gold-400"></i>
+                    <span class="hidden sm:inline">Entrer le Code</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- ÉCRAN D'ACCUEIL & APERÇU PRESTIGIEUX (Toujours visible)               -->
+    <!-- ===================================================================== -->
+    <main>
+        <section class="relative pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6 overflow-hidden">
+            <div class="max-w-4xl mx-auto text-center animate-fade-in">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream-100 border border-gold-500/30 text-gold-600 font-sans text-xs uppercase tracking-widest mb-6">
+                    <i class="fa-solid fa-feather-pointed"></i>
+                    <span>Éditions Privées & Manuscrits Originaux</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-ink-900 leading-[1.15] mb-6">
+                    L'écriture comme refuge, <br class="hidden sm:block">
+                    <span class="italic font-normal gold-gradient-text">la vérité comme signature.</span>
+                </h1>
+
+                <blockquote class="max-w-2xl mx-auto my-8 p-6 sm:p-8 rounded-2xl bg-cream-100/80 gold-border relative shadow-sm">
+                    <i class="fa-solid fa-quote-left text-gold-400/40 text-3xl absolute top-4 left-5"></i>
+                    <p class="font-body italic text-lg sm:text-xl text-ink-800 leading-relaxed">
+                        « N'oubliez jamais : les gens changent, les relations évoluent. Ce que nous écrivons aujourd'hui reste la seule preuve tangible de ce que nos cœurs ont traversé. »
+                    </p>
+                    <footer class="mt-4 font-serif font-semibold text-sm text-gold-600 tracking-wide">
+                        — T.Oliver
+                    </footer>
+                </blockquote>
+
+                <!-- Aperçu rapide des œuvres disponibles derrière le mur d'accès -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto mt-10 text-left">
+                    <div class="p-4 rounded-xl bg-white/80 border border-cream-200 shadow-sm">
+                        <div class="text-gold-600 mb-2"><i class="fa-solid fa-book-open text-lg"></i></div>
+                        <h3 class="font-serif font-bold text-ink-900 text-base">Le Livre en 10 Chapitres</h3>
+                        <p class="font-sans text-xs text-ink-500 mt-1">« N'oubliez jamais : Les gens changent, les relations évoluent » — Édition intégrale.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/80 border border-cream-200 shadow-sm">
+                        <div class="text-gold-600 mb-2"><i class="fa-solid fa-scroll text-lg"></i></div>
+                        <h3 class="font-serif font-bold text-ink-900 text-base">Recueils & Poèmes</h3>
+                        <p class="font-sans text-xs text-ink-500 mt-1">Vers inédits, recueils complets, œuvres et textes sur mesure dédicacés par T.Oliver.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white/80 border border-cream-200 shadow-sm">
+                        <div class="text-gold-600 mb-2"><i class="fa-solid fa-crown text-lg"></i></div>
+                        <h3 class="font-serif font-bold text-ink-900 text-base">Cercle Privé VIP</h3>
+                        <p class="font-sans text-xs text-ink-500 mt-1">Accès sur approbation ou contribution directe via Mobile Money & WhatsApp.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- EMPLACEMENT PUBLICITAIRE MONÉTISÉ (Revenus à chaque visite/clic)  -->
+        <!-- ================================================================= -->
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 mb-10">
+            <div class="rounded-2xl bg-cream-100 border border-dashed border-gold-500/50 p-4 text-center relative overflow-hidden">
+                <span class="font-sans text-[10px] uppercase tracking-widest text-ink-500 block mb-1">
+                    Espace Sponsorisé • Monétisation au Clic & Affichage (AdSense / Monetag / Adsterra)
+                </span>
+                <!-- REMPLACEZ CE BLOC PAR VOTRE SCRIPT GOOGLE ADSENSE OU BANNIÈRE AFFILIÉE -->
+                <div id="ad-slot-banner" class="py-3 px-4 rounded-xl bg-white/70 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="text-left">
+                        <p class="font-serif font-semibold text-sm text-ink-900">Soutenez la création littéraire indépendante</p>
+                        <p class="font-sans text-xs text-ink-500">Chaque visite et interaction génère des revenus directs pour l'auteur T.Oliver.</p>
+                    </div>
+                    <a href="#espace-monetisation" onclick="unlockForDemoHint(event)" class="shrink-0 px-4 py-2 rounded-full bg-gold-500/15 hover:bg-gold-500/25 text-gold-600 font-sans text-xs font-semibold transition-colors">
+                        Configurer mes revenus pub →
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 1. MUR PAYANT & CONTRÔLE D'ACCÈS (Masqué une fois déverrouillé)   -->
+        <!-- ================================================================= -->
+        <section id="paywall-gate" class="max-w-5xl mx-auto px-4 sm:px-6 pb-20 transition-all duration-500">
+            <div class="rounded-3xl glass-paywall border-2 border-gold-500/40 shadow-2xl overflow-hidden">
+                <!-- En-tête du sas privé -->
+                <div class="bg-ink-900 text-cream-50 px-6 py-8 sm:px-10 text-center">
+                    <div class="w-12 h-12 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-400 flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-lock text-xl"></i>
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Espace Privé de T.Oliver</h2>
+                    <p class="font-sans text-sm text-cream-200 max-w-xl mx-auto">
+                        Pour préserver l'exclusivité des manuscrits et rémunérer l'œuvre de l'auteur, l'accès intégral au catalogue nécessite un <strong>Pass Lecteur VIP</strong> ou l'<strong>approbation personnelle de T.Oliver</strong>.
+                    </p>
+                </div>
+
+                <!-- Deux colonnes : Option A (Paiement Direct) vs Option B (Approbation & Code) -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-cream-200">
+                    
+                    <!-- OPTION A : PAYER L'ACCÈS VIP (Mobile Money & WhatsApp) -->
+                    <div class="p-6 sm:p-10 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-600 font-sans text-xs font-bold uppercase tracking-wider">
+                                    Option 1 • Accès Immédiat
+                                </span>
+                                <span class="font-serif text-2xl font-bold text-ink-900" id="vip-price-display">5 000 FCFA</span>
+                            </div>
+                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink-900 mb-3">
+                                Débloquer par Mobile Money
+                            </h3>
+                            <p class="font-sans text-sm text-ink-700 leading-relaxed mb-6">
+                                Réglez votre droit d'entrée VIP via <strong>MTN MoMo</strong> ou <strong>Celtis Cash</strong> pour recevoir immédiatement votre code d'accès personnel sur WhatsApp et lire les extraits exclusifs.
+                            </p>
+
+                            <!-- Cartes Numéros Mobile Money -->
+                            <div class="space-y-3 mb-6">
+                                <div class="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-300/60 flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-9 h-9 rounded-xl bg-amber-400 text-ink-900 font-sans font-extrabold text-xs flex items-center justify-center shrink-0">MTN</span>
+                                        <div>
+                                            <span class="font-sans text-[11px] uppercase font-bold text-amber-800 block">MTN Mobile Money</span>
+                                            <span class="font-sans text-sm font-semibold text-ink-900" id="mtn-num">0167768617</span>
+                                        </div>
+                                    </div>
+                                    <button onclick="copyText(AUTHOR_CONFIG.mtnMomoNumber, 'Numéro MTN MoMo')" class="p-2.5 rounded-xl bg-white hover:bg-amber-100 text-ink-800 border border-amber-200 transition-colors" title="Copier le numéro">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </button>
+                                </div>
+
+                                <div class="p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-sans font-extrabold text-xs flex items-center justify-center shrink-0">CELTIS</span>
+                                        <div>
+                                            <span class="font-sans text-[11px] uppercase font-bold text-emerald-800 block">Celtis Cash</span>
+                                            <span class="font-sans text-sm font-semibold text-ink-900" id="celtis-num">0143749467</span>
+                                        </div>
+                                    </div>
+                                    <button onclick="copyText(AUTHOR_CONFIG.celtisCashNumber, 'Numéro Celtis Cash')" class="p-2.5 rounded-xl bg-white hover:bg-emerald-100 text-ink-800 border border-emerald-200 transition-colors" title="Copier le numéro">
+                                        <i class="fa-regular fa-copy"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bouton WhatsApp pré-rempli -->
+                        <button onclick="orderVipWhatsapp()" class="w-full py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-sans font-semibold text-sm shadow-lg shadow-green-600/20 transition-all flex items-center justify-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Confirmer mon paiement sur WhatsApp</span>
+                        </button>
+                    </div>
+
+                    <!-- OPTION B : DEMANDER UNE APPROBATION OU ENTRER LE CODE VIP -->
+                    <div class="p-6 sm:p-10 bg-cream-100/50 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-3 py-1 rounded-full bg-ink-900/10 text-ink-900 font-sans text-xs font-bold uppercase tracking-wider">
+                                    Option 2 • Code & Approbation
+                                </span>
+                            </div>
+
+                            <!-- Sous-bloc : Saisir le Code VIP -->
+                            <div class="mb-8 p-5 rounded-2xl bg-white border border-gold-500/40 shadow-sm">
+                                <label for="vip-code-input" class="font-serif font-bold text-lg text-ink-900 block mb-1">
+                                    Vous avez déjà un Code d'Accès VIP ?
+                                </label>
+                                <p class="font-sans text-xs text-ink-500 mb-3">
+                                    Saisissez le code délivré par T.Oliver après votre paiement ou validation.
+                                </p>
+                                <form onsubmit="verifyAccessCode(event)" class="flex flex-col sm:flex-row gap-2">
+                                    <input type="text" id="vip-code-input" placeholder="Ex: TOLIVER2026" required
+                                        class="flex-1 px-4 py-3 rounded-xl bg-cream-50 border border-cream-300 focus:border-gold-500 focus:outline-none font-sans text-sm uppercase tracking-wider font-semibold text-ink-900">
+                                    <button type="submit" class="px-5 py-3 rounded-xl bg-ink-900 hover:bg-ink-800 text-gold-400 font-sans text-sm font-semibold transition-all shrink-0">
+                                        Déverrouiller
+                                    </button>
+                                </form>
+                                <!-- Code de démonstration discret -->
+                                <div class="mt-3 pt-2.5 border-t border-cream-200 flex items-center justify-between text-[11px] font-sans text-ink-500">
+                                    <span>Mode aperçu / test disponible :</span>
+                                    <button type="button" onclick="fillDemoCode()" class="text-gold-600 hover:underline font-semibold">
+                                        Utiliser le code démo (TOLIVER2026)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Sous-bloc : Formulaire de Demande d'Approbation Manuelle -->
+                            <div>
+                                <h4 class="font-serif font-bold text-lg text-ink-900 mb-1">
+                                    Demander l'approbation de T.Oliver
+                                </h4>
+                                <p class="font-sans text-xs text-ink-600 mb-4">
+                                    Sollicitez une autorisation manuelle auprès de l'auteur pour accéder au salon privé.
+                                </p>
+
+                                <form onsubmit="submitApprovalRequest(event)" class="space-y-3">
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <input type="text" id="req-name" placeholder="Votre Nom complet *" required
+                                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 focus:border-gold-500 focus:outline-none font-sans text-sm">
+                                        <input type="text" id="req-contact" placeholder="WhatsApp ou Email *" required
+                                            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 focus:border-gold-500 focus:outline-none font-sans text-sm">
+                                    </div>
+                                    <textarea id="req-message" rows="2" placeholder="Votre message à T.Oliver (ex: œuvre souhaitée, motif de visite)..." required
+                                        class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 focus:border-gold-500 focus:outline-none font-sans text-sm"></textarea>
+                                    
+                                    <button type="submit" class="w-full py-3 px-5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-sans font-semibold text-sm transition-all shadow-sm flex items-center justify-center gap-2">
+                                        <i class="fa-solid fa-paper-plane"></i>
+                                        <span>Envoyer ma demande d'approbation</span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- 2. CONTENU DÉVERROUILLÉ (Atelier, Catalogue, Poèmes & Monétisation)-->
+        <!-- ================================================================= -->
+        <div id="unlocked-content" class="hidden space-y-20 pb-24">
+
+            <!-- Bannière de Bienvenue Membre VIP -->
+            <div class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="p-4 sm:p-5 rounded-2xl bg-ink-900 text-cream-50 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-unlock-keyhole"></i>
+                        </div>
+                        <div>
+                            <p class="font-serif font-bold text-base text-gold-400">Bienvenue dans le Cercle Privé de T.Oliver</p>
+                            <p class="font-sans text-xs text-cream-200">Accès complet activé. Rédigez vos nouveaux textes en ligne et gérez votre catalogue.</p>
+                        </div>
+                    </div>
+                    <button onclick="lockWebsite()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-cream-100 font-sans text-xs transition-colors shrink-0">
+                        <i class="fa-solid fa-lock mr-1.5"></i> Verrouiller la session
+                    </button>
+                </div>
+            </div>
+
+            <!-- ============================================================= -->
+            <!-- ATELIER D'ÉCRITURE CONTINUE EN LIGNE (Poèmes, Œuvres, Recueils) -->
+            <!-- ============================================================= -->
+            <section id="atelier-ecriture" class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="rounded-3xl bg-white border border-gold-500/40 p-6 sm:p-10 shadow-lg">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-cream-200">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-gold-500/15 text-gold-600 font-sans text-xs font-bold uppercase tracking-wider">
+                                Studio Continu • Publication Directe
+                            </span>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink-900 mt-2">
+                                Écrire un Poème, une Œuvre ou un Recueil en ligne
+                            </h2>
+                            <p class="font-sans text-xs text-ink-500 mt-1">
+                                Les textes publiés ici s'ajoutent automatiquement à votre galerie et restent sauvegardés sur cet appareil.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="exportWorksJson()" class="px-3.5 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-ink-900 font-sans text-xs font-semibold border border-cream-300 transition-colors flex items-center gap-1.5">
+                                <i class="fa-solid fa-download text-gold-600"></i> Sauvegarder (.json)
+                            </button>
+                            <label class="px-3.5 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-ink-900 font-sans text-xs font-semibold border border-cream-300 transition-colors flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-upload text-gold-600"></i> Importer
+                                <input type="file" id="import-works-file" accept=".json" onchange="importWorksJson(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+
+                    <form onsubmit="publishNewCreation(event)" class="mt-6 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label for="creation-type" class="block font-sans text-xs font-semibold text-ink-800 mb-1.5">Type de création</label>
+                                <select id="creation-type" onchange="syncDefaultPrice()"
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:border-gold-500 focus:outline-none font-sans text-sm text-ink-900">
+                                    <option value="poem">Poème</option>
+                                    <option value="work">Œuvre / Chapitre</option>
+                                    <option value="collection">Recueil</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="creation-title" class="block font-sans text-xs font-semibold text-ink-800 mb-1.5">Titre *</label>
+                                <input type="text" id="creation-title" placeholder="Ex: Les Promesses d'Octobre" required
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:border-gold-500 focus:outline-none font-sans text-sm text-ink-900">
+                            </div>
+                            <div>
+                                <label for="creation-price" class="block font-sans text-xs font-semibold text-ink-800 mb-1.5">Tarif affiché</label>
+                                <input type="text" id="creation-price" value="500 FCFA" required
+                                    class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:border-gold-500 focus:outline-none font-sans text-sm text-ink-900">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="creation-excerpt" class="block font-sans text-xs font-semibold text-ink-800 mb-1.5">Extrait ou strophe d'accroche (affiché dans la carte)</label>
+                            <textarea id="creation-excerpt" rows="2" placeholder="Ex: « Certains départs n'ont pas besoin de porte qui claque... »" required
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:border-gold-500 focus:outline-none font-body text-sm text-ink-900"></textarea>
+                        </div>
+
+                        <div>
+                            <label for="creation-fulltext" class="block font-sans text-xs font-semibold text-ink-800 mb-1.5">Texte complet / manuscrit en cours (ouvert dans la fenêtre de lecture)</label>
+                            <textarea id="creation-fulltext" rows="5" placeholder="Rédigez ici votre poème, chapitre d'œuvre ou recueil..." required
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 focus:border-gold-500 focus:outline-none font-body text-sm text-ink-900 leading-relaxed"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+                            <span id="word-count-indicator" class="font-sans text-xs text-ink-500">0 mot • Sauvegarde locale active</span>
+                            <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-ink-900 hover:bg-ink-800 text-gold-400 font-sans text-sm font-semibold transition-all shadow-md flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-feather"></i>
+                                <span>Publier dans mon catalogue en ligne</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Liste des créations ajoutées en ligne -->
+                    <div id="custom-creations-wrapper" class="hidden mt-8 pt-6 border-t border-cream-200">
+                        <h3 class="font-serif text-lg font-bold text-ink-900 mb-4">Vos créations ajoutées en ligne</h3>
+                        <div id="custom-creations-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- SECTION LIVRE VEDETTE EN 10 CHAPITRES                         -->
+            <!-- ============================================================= -->
+            <section id="livre-vedette" class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="font-sans text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">Œuvre Majeure • Manuscrit en 10 Chapitres</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink-900 mt-2">Le Livre de T.Oliver</h2>
+                </div>
+
+                <div class="rounded-3xl bg-white border border-cream-200 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Visuel Couverture du Livre généré en CSS/SVG éditorial -->
+                    <div class="lg:col-span-5 bg-ink-900 p-8 sm:p-12 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#D4AF37_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                        
+                        <!-- Couverture physique simulée -->
+                        <div class="relative w-64 sm:w-72 aspect-[2/3] rounded-r-2xl rounded-l-sm bg-gradient-to-br from-[#1e1c19] via-[#141311] to-[#0c0b0a] border-l-8 border-gold-600 shadow-[20px_20px_50px_rgba(0,0,0,0.7)] p-6 flex flex-col justify-between text-center border border-gold-500/30">
+                            <div class="border-b border-gold-500/30 pb-3">
+                                <span class="font-sans text-[10px] uppercase tracking-[0.3em] text-gold-400">T.Oliver</span>
+                            </div>
+                            
+                            <div class="my-auto py-4">
+                                <p class="font-serif italic text-gold-400 text-xs mb-2">Édition Originale</p>
+                                <h3 class="font-serif text-xl sm:text-2xl font-bold text-cream-50 leading-snug">
+                                    N'oubliez jamais
+                                </h3>
+                                <div class="w-10 h-0.5 bg-gold-500 mx-auto my-3"></div>
+                                <p class="font-body text-xs sm:text-sm text-cream-200 italic leading-relaxed">
+                                    Les gens changent, les relations évoluent
+                                </p>
+                            </div>
+
+                            <div class="border-t border-gold-500/30 pt-3">
+                                <span class="font-sans text-[9px] uppercase tracking-widest text-cream-300">Récit en 10 Chapitres</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Détails, Résumé, Sommaire et Achat -->
+                    <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                                <span class="px-3 py-1 rounded-full bg-cream-100 text-ink-800 font-sans text-xs font-semibold">
+                                    Format Numérique (PDF/EPUB) & Broché
+                                </span>
+                                <span class="font-serif text-2xl font-bold text-gold-600" id="book-price-display">5 000 FCFA</span>
+                            </div>
+
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ink-900 mb-4">
+                                « N'oubliez jamais : Les gens changent, les relations évoluent »
+                            </h3>
+
+                            <p class="font-body text-ink-700 leading-relaxed mb-6">
+                                Un voyage introspectif puissant articulé autour de <strong>10 chapitres</strong> incisifs. T.Oliver explore avec lucidité la métamorphose des sentiments, les silences qui remplacent les promesses, et la sagesse nécessaire pour accepter que chaque personne rencontrée n'est parfois qu'une saison de notre existence.
+                            </p>
+
+                            <!-- Aperçu des 10 Chapitres -->
+                            <div class="mb-6">
+                                <h4 class="font-sans text-xs uppercase tracking-wider font-bold text-ink-900 mb-3">Architecture des 10 Chapitres :</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-sans text-ink-700">
+                                    <div class="p-2 rounded-lg bg-cream-50 border border-cream-200"><strong>Ch. 1 :</strong> L'illusion de l'éternité</div>
+                                    <div class="p-2 rounded-lg bg-cream-50 border border-cream-200"><strong>Ch. 2 :</strong> Les premiers signes du décalage</div>
+                                    <div class="p-2 rounded-lg bg-cream-50 border border-cream-200"><strong>Ch. 3 :</strong> Quand les mots ne suffisent plus</div>
+                                    <div class="p-2 rounded-lg bg-cream-50 border border-cream-200"><strong>Ch. 4 :</strong> L'art de devenir des étrangers</div>
+                                    <div class="p-2 rounded-lg bg-cream-50 border border-cream-200"><strong>Ch. 5 :</strong> Ce que le silence révèle</div>
+                                    <div class="p-2 rounded-lg bg-cream-50 border border-cream-200"><strong>Ch. 6 à 10 :</strong> Renaissance & Détachement</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions : Lire Extrait Gratuit & Acheter via WhatsApp -->
+                        <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-cream-200">
+                            <button onclick="openExcerptModal('book')" class="flex-1 py-3.5 px-5 rounded-xl bg-cream-100 hover:bg-cream-200 text-ink-900 font-sans text-sm font-semibold transition-colors flex items-center justify-center gap-2 border border-cream-300">
+                                <i class="fa-solid fa-book-open-reader text-gold-600"></i>
+                                <span>Lire le Chapitre 1 (Extrait)</span>
+                            </button>
+                            <button onclick="buyItemWhatsapp('Livre : N\'oubliez jamais (10 Chapitres)', AUTHOR_CONFIG.bookPrice)" class="flex-1 py-3.5 px-5 rounded-xl bg-ink-900 hover:bg-ink-800 text-gold-400 font-sans text-sm font-semibold transition-all shadow-md flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-lg text-[#25D366]"></i>
+                                <span>Acheter le Livre (5 000 FCFA)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- SECTION POÈMES & FRAGMENTS (Galerie Interactive)              -->
+            <!-- ============================================================= -->
+            <section id="galerie-poemes" class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="font-sans text-xs uppercase tracking-[0.25em] text-gold-600 font-semibold">Anthologie Poétique</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink-900 mt-2">Poèmes, Œuvres & Recueils</h2>
+                    </div>
+                    <button onclick="buyItemWhatsapp('Poème sur mesure dédicacé par T.Oliver', AUTHOR_CONFIG.customPoemPrice)" class="self-start md:self-auto px-5 py-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-sans text-xs font-semibold transition-all shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-pen-nib"></i>
+                        <span>Commander un poème personnalisé (1 000 FCFA)</span>
+                    </button>
+                </div>
+
+                <!-- Grille des poèmes -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Poème 1 -->
+                    <article class="rounded-2xl bg-white border border-cream-200 p-6 sm:p-7 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-sans text-gold-600 font-semibold mb-3">
+                                <span>POÈME N° 01</span>
+                                <span>500 FCFA</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-ink-900 mb-3">Les Saisons de l'Âme</h3>
+                            <p class="font-body italic text-sm text-ink-700 leading-relaxed mb-6 border-l-2 border-gold-400 pl-4">
+                                « On s'était promis l'encre indélébile,<br>
+                                Mais le temps a des gommes invisibles.<br>
+                                Tu n'es plus celui que j'avais dessiné,<br>
+                                Et je ne suis plus l'ombre de ton passé... »
+                            </p>
+                        </div>
+                        <div class="space-y-2 pt-4 border-t border-cream-100">
+                            <button onclick="openExcerptModal('poem1')" class="w-full py-2.5 px-4 rounded-xl bg-cream-100 hover:bg-cream-200 text-ink-900 font-sans text-xs font-semibold transition-colors">
+                                Lire la suite de l'extrait
+                            </button>
+                            <button onclick="buyItemWhatsapp('Poème : Les Saisons de l\'Âme (Version intégrale HD)', AUTHOR_CONFIG.poemUnitPrice)" class="w-full py-2.5 px-4 rounded-xl bg-ink-900 hover:bg-ink-800 text-cream-50 font-sans text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-[#25D366]"></i> Commander ce poème (500 FCFA)
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Poème 2 -->
+                    <article class="rounded-2xl bg-white border border-cream-200 p-6 sm:p-7 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-sans text-gold-600 font-semibold mb-3">
+                                <span>POÈME N° 02</span>
+                                <span>500 FCFA</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-ink-900 mb-3">L'Éloge du Départ</h3>
+                            <p class="font-body italic text-sm text-ink-700 leading-relaxed mb-6 border-l-2 border-gold-400 pl-4">
+                                « Partir n'est pas toujours une défaite,<br>
+                                C'est parfois sauver ce qu'il reste de fête.<br>
+                                Quand la table est froide et le verre vide,<br>
+                                Le courage porte un visage lucide... »
+                            </p>
+                        </div>
+                        <div class="space-y-2 pt-4 border-t border-cream-100">
+                            <button onclick="openExcerptModal('poem2')" class="w-full py-2.5 px-4 rounded-xl bg-cream-100 hover:bg-cream-200 text-ink-900 font-sans text-xs font-semibold transition-colors">
+                                Lire la suite de l'extrait
+                            </button>
+                            <button onclick="buyItemWhatsapp('Poème : L\'Éloge du Départ (Version intégrale HD)', AUTHOR_CONFIG.poemUnitPrice)" class="w-full py-2.5 px-4 rounded-xl bg-ink-900 hover:bg-ink-800 text-cream-50 font-sans text-xs font-semibold transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-[#25D366]"></i> Commander ce poème (500 FCFA)
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Recueil Complet -->
+                    <article class="rounded-2xl bg-ink-900 text-cream-50 border border-gold-500/40 p-6 sm:p-7 shadow-lg flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-sans text-gold-400 font-semibold mb-3">
+                                <span>ÉDITION COLLECTOR</span>
+                                <span id="bundle-price-display">5 000 FCFA</span>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-white mb-3">Le Recueil Intégral (25 Poèmes)</h3>
+                            <p class="font-sans text-xs text-cream-200 leading-relaxed mb-6">
+                                L'ensemble des poèmes de T.Oliver réunis dans un livret numérique illustré, accompagné d'une note vocale exclusive de l'auteur récitant ses textes phares.
+                            </p>
+                        </div>
+                        <div class="space-y-2 pt-4 border-t border-white/10">
+                            <button onclick="buyItemWhatsapp('Recueil Intégral 25 Poèmes + Audio T.Oliver', AUTHOR_CONFIG.poemBundlePrice)" class="w-full py-3 px-4 rounded-xl bg-gold-500 hover:bg-gold-600 text-ink-900 font-sans text-xs font-bold transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-base"></i> Obtenir le Recueil Complet (5 000 FCFA)
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- SECTION MONÉTISATION AU CLIC & REVENUS PUBLICITAIRES          -->
+            <!-- ============================================================= -->
+            <section id="espace-monetisation" class="max-w-6xl mx-auto px-4 sm:px-6">
+                <div class="rounded-3xl bg-cream-100 border border-gold-500/40 p-6 sm:p-10 shadow-md">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-cream-300">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-600 font-sans text-xs font-bold uppercase tracking-wider">
+                                Espace Auteur • Monétisation des Visites & Clics
+                            </span>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink-900 mt-2">
+                                Gagner de l'argent à chaque clic sur votre lien
+                            </h2>
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white border border-cream-200 text-right">
+                            <span class="font-sans text-[11px] text-ink-500 block">Visites enregistrées sur cet appareil</span>
+                            <span id="visit-counter" class="font-serif text-xl font-bold text-gold-600">1 visite</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                        <!-- Méthode 1 : Lien Court Rémunéré -->
+                        <div class="p-6 rounded-2xl bg-white border border-cream-200">
+                            <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-600 flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-link text-lg"></i>
+                            </div>
+                            <h3 class="font-serif text-lg font-bold text-ink-900 mb-2">
+                                1. Rémunération immédiate par Clic (Liens Courts)
+                            </h3>
+                            <p class="font-sans text-xs text-ink-700 leading-relaxed mb-4">
+                                Une fois ce site hébergé (gratuitement sur <strong>Netlify</strong>, <strong>Vercel</strong> ou <strong>GitHub Pages</strong>), copiez son adresse URL et raccourcissez-la via une régie payante au clic (<strong>ShrinkMe.io</strong>, <strong>Exe.io</strong> ou <strong>Ouo.io</strong>). Chaque personne qui clique sur votre lien sur WhatsApp, Facebook ou TikTok vous rapporte des revenus avant même d'arriver sur le site.
+                            </p>
+                            <div class="p-3 rounded-xl bg-cream-50 border border-cream-200 flex items-center justify-between gap-2">
+                                <code id="current-site-url" class="font-mono text-xs text-ink-800 truncate">https://toliver-editions.netlify.app</code>
+                                <button onclick="copyCurrentUrl()" class="px-3 py-1.5 rounded-lg bg-ink-900 text-cream-50 font-sans text-xs shrink-0 hover:bg-ink-800">
+                                    Copier le lien
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Méthode 2 : Régie Publicitaire Intégrée -->
+                        <div class="p-6 rounded-2xl bg-white border border-cream-200">
+                            <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-600 flex items-center justify-center mb-4">
+                                <i class="fa-solid fa-chart-line text-lg"></i>
+                            </div>
+                            <h3 class="font-serif text-lg font-bold text-ink-900 mb-2">
+                                2. Revenus automatiques par Visite (AdSense / Monetag)
+                            </h3>
+                            <p class="font-sans text-xs text-ink-700 leading-relaxed mb-4">
+                                Ce code HTML intègre déjà un emplacement publicitaire prêt à l'emploi (<code>#ad-slot-banner</code>). Inscrivez-vous sur <strong>Google AdSense</strong>, <strong>Monetag</strong> ou <strong>Adsterra</strong>, copiez votre balise publicitaire et collez-la à la place de la bannière en haut de page pour être payé à chaque affichage et clic visiteur.
+                            </p>
+                            <div class="flex flex-wrap gap-2 text-[11px] font-sans font-medium text-ink-700">
+                                <span class="px-2.5 py-1 rounded-md bg-cream-100">✓ Compatible Mobile Money / Payoneer</span>
+                                <span class="px-2.5 py-1 rounded-md bg-cream-100">✓ Zone Pub déjà intégrée</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODALE DE LECTURE D'EXTRAIT (Livre, Poèmes & Créations en ligne)    -->
+    <!-- ===================================================================== -->
+    <div id="excerpt-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink-900/75 backdrop-blur-sm p-4">
+        <div class="bg-cream-50 border border-gold-500/40 rounded-3xl max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden animate-fade-in">
+            <div class="px-6 py-4 bg-ink-900 text-cream-50 flex items-center justify-between">
+                <div>
+                    <span id="modal-subtitle" class="font-sans text-[10px] uppercase tracking-widest text-gold-400 block">Extrait Exclusif</span>
+                    <h3 id="modal-title" class="font-serif text-lg sm:text-xl font-bold">Titre de l'œuvre</h3>
+                </div>
+                <button onclick="closeExcerptModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-cream-50 transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div id="modal-body" class="p-6 sm:p-8 overflow-y-auto font-body text-ink-800 leading-relaxed space-y-4 text-sm sm:text-base">
+                <!-- Contenu injecté dynamiquement -->
+            </div>
+
+            <div class="px-6 py-4 bg-cream-100 border-t border-cream-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="font-sans text-xs text-ink-600">Vous souhaitez commander cette création ?</span>
+                <button id="modal-buy-btn" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-ink-900 hover:bg-ink-800 text-gold-400 font-sans text-xs font-semibold flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-[#25D366] text-base"></i>
+                    <span>Commander l'œuvre complète</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PIED DE PAGE                                                          -->
+    <!-- ===================================================================== -->
+    <footer class="bg-ink-900 text-cream-200 py-12 px-4 sm:px-6 border-t border-gold-500/20">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <span class="font-serif text-2xl font-bold text-white block">T.Oliver</span>
+                <p class="font-sans text-xs text-cream-300 mt-1">
+                    © 2026 T.Oliver — Tous droits réservés. Toute reproduction sans autorisation est interdite.
+                </p>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="orderVipWhatsapp()" class="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-sans text-cream-50 transition-colors flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-[#25D366]"></i> Contacter l'auteur
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIQUE JAVASCRIPT (Accès, Atelier en ligne, WhatsApp, Modales)      -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORAGE_CREATIONS_KEY = 'toliver_online_creations_v1';
+
+        // Textes des extraits littéraires par défaut
+        const EXCERPTS = {
+            book: {
+                subtitle: "Chapitre 1 • Extrait du Manuscrit",
+                title: "N'oubliez jamais : Les gens changent, les relations évoluent",
+                price: AUTHOR_CONFIG.bookPrice,
+                itemName: "Livre : N'oubliez jamais (10 Chapitres)",
+                content: `
+                    <p class="font-semibold italic text-gold-600">« Il n'y a rien de plus silencieux que la fin d'une habitude que l'on croyait éternelle. »</p>
+                    <p>Nous commettons tous la même erreur au début : nous photographions les gens tels qu'ils sont au premier jour, et nous exigeons d'eux qu'ils restent fidèles à ce portrait toute leur vie. Mais l'être humain n'est pas une statue de marbre. C'est un fleuve qui change de lit au gré des saisons, des blessures et des ambitions.</p>
+                    <p>N'oubliez jamais que celui qui vous jurait hier une présence sans faille peut devenir demain un étranger poli. Non pas toujours par méchanceté, mais parce que sa route a bifurqué là où la vôtre s'est arrêtée.</p>
+                    <p>Accepter que les relations évoluent, c'est cesser de mendier l'attention d'hier auprès de la personne d'aujourd'hui...</p>
+                    <div class="p-4 rounded-xl bg-cream-100 border border-gold-500/30 text-xs font-sans text-ink-700 mt-4">
+                        <i class="fa-solid fa-lock text-gold-600 mr-1"></i> Fin de l'aperçu gratuit. Commandez le manuscrit complet pour accéder aux 10 chapitres.
+                    </div>
+                `
+            },
+            poem1: {
+                subtitle: "Poème N° 01 • Anthologie T.Oliver",
+                title: "Les Saisons de l'Âme",
+                price: AUTHOR_CONFIG.poemUnitPrice,
+                itemName: "Poème : Les Saisons de l'Âme",
+                content: `
+                    <p class="italic">
+                        On s'était promis l'encre indélébile,<br>
+                        Mais le temps a des gommes invisibles.<br>
+                        Tu n'es plus celui que j'avais dessiné,<br>
+                        Et je ne suis plus l'ombre de ton passé.
+                    </p>
+                    <p class="italic">
+                        Les rires d'hier résonnent dans un couloir vide,<br>
+                        Nos regards se croisent, polis mais timides.<br>
+                        Faut-il pleurer l'arbre qui perd ses feuilles,<br>
+                        Ou remercier l'ombre qui nous fit accueil ?
+                    </p>
+                    <div class="p-4 rounded-xl bg-cream-100 border border-gold-500/30 text-xs font-sans text-ink-700 mt-4">
+                        <i class="fa-solid fa-lock text-gold-600 mr-1"></i> Obtenez la version intégrale calligraphiée en haute définition.
+                    </div>
+                `
+            },
+            poem2: {
+                subtitle: "Poème N° 02 • Anthologie T.Oliver",
+                title: "L'Éloge du Départ",
+                price: AUTHOR_CONFIG.poemUnitPrice,
+                itemName: "Poème : L'Éloge du Départ",
+                content: `
+                    <p class="italic">
+                        Partir n'est pas toujours une défaite,<br>
+                        C'est parfois sauver ce qu'il reste de fête.<br>
+                        Quand la table est froide et le verre vide,<br>
+                        Le courage porte un visage lucide.
+                    </p>
+                    <p class="italic">
+                        Je te laisse les clés de nos anciens serments,<br>
+                        J'emporte ma paix, mon silence et le vent.<br>
+                        Car aimer l'autre ne doit jamais signifier,<br>
+                        Devoir lentement soi-même s'oublier.
+                    </p>
+                    <div class="p-4 rounded-xl bg-cream-100 border border-gold-500/30 text-xs font-sans text-ink-700 mt-4">
+                        <i class="fa-solid fa-lock text-gold-600 mr-1"></i> Obtenez la version intégrale calligraphiée en haute définition.
+                    </div>
+                `
+            }
+        };
+
+        // Échapper le HTML pour éviter tout bug d'affichage dans les textes écrits
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatTextLines(rawText) {
+            return escapeHtml(rawText).replace(/\r?\n/g, '<br>');
+        }
+
+        // Charger et sauvegarder les créations rédigées en ligne
+        function loadCustomCreations() {
+            try {
+                const raw = localStorage.getItem(STORAGE_CREATIONS_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCustomCreations(items) {
+            if (AUTHOR_CONFIG.writingSettings.autoSaveLocal) {
+                localStorage.setItem(STORAGE_CREATIONS_KEY, JSON.stringify(items));
+            }
+        }
+
+        function typeLabel(type) {
+            if (type === 'work') return 'Œuvre / Chapitre';
+            if (type === 'collection') return 'Recueil';
+            return 'Poème';
+        }
+
+        function syncDefaultPrice() {
+            const typeEl = document.getElementById('creation-type');
+            const priceEl = document.getElementById('creation-price');
+            if (!typeEl || !priceEl) return;
+            const map = AUTHOR_CONFIG.writingSettings.defaultPriceByType;
+            if (map[typeEl.value]) {
+                priceEl.value = map[typeEl.value];
+            }
+        }
+
+        function updateWordCount() {
+            const fullEl = document.getElementById('creation-fulltext');
+            const counterEl = document.getElementById('word-count-indicator');
+            if (!fullEl || !counterEl) return;
+            const words = fullEl.value.trim() ? fullEl.value.trim().split(/\s+/).length : 0;
+            const saveStatus = AUTHOR_CONFIG.writingSettings.autoSaveLocal ? 'Sauvegarde locale active' : 'Sauvegarde locale désactivée';
+            counterEl.textContent = `${words} mot${words > 1 ? 's' : ''} • ${saveStatus}`;
+        }
+
+        function renderCustomCreations() {
+            const wrapper = document.getElementById('custom-creations-wrapper');
+            const list = document.getElementById('custom-creations-list');
+            if (!wrapper || !list) return;
+
+            const items = loadCustomCreations();
+            if (items.length === 0) {
+                wrapper.classList.add('hidden');
+                list.innerHTML = '';
+                return;
+            }
+
+            wrapper.classList.remove('hidden');
+            list.innerHTML = items.map((item) => `
+                <article class="rounded-2xl bg-cream-50 border border-cream-200 p-5 flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 text-xs font-sans font-semibold text-gold-600 mb-2">
+                            <span>${escapeHtml(typeLabel(item.type).toUpperCase())}</span>
+                            <div class="flex items-center gap-3">
+                                <span>${escapeHtml(item.price)}</span>
+                                <button type="button" onclick="deleteCustomCreation('${escapeHtml(item.id)}')" class="text-ink-500 hover:text-red-600 transition-colors" title="Supprimer">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <h4 class="font-serif text-lg font-bold text-ink-900 mb-2">${escapeHtml(item.title)}</h4>
+                        <p class="font-body italic text-xs text-ink-700 leading-relaxed border-l-2 border-gold-400 pl-3">
+                            ${formatTextLines(item.excerpt)}
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-3 border-t border-cream-200">
+                        <button type="button" onclick="openCustomCreationModal('${escapeHtml(item.id)}')" class="flex-1 py-2 px-3 rounded-xl bg-white hover:bg-cream-100 text-ink-900 font-sans text-xs font-semibold border border-cream-300 transition-colors">
+                            Lire le texte
+                        </button>
+                        <button type="button" onclick="buyItemWhatsapp('${escapeHtml(typeLabel(item.type))} : ${escapeHtml(item.title)}', '${escapeHtml(item.price)}')" class="flex-1 py-2 px-3 rounded-xl bg-ink-900 hover:bg-ink-800 text-cream-50 font-sans text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp text-[#25D366]"></i> Commander
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function publishNewCreation(event) {
+            event.preventDefault();
+            const type = document.getElementById('creation-type').value;
+            const title = document.getElementById('creation-title').value.trim();
+            const price = document.getElementById('creation-price').value.trim() || '500 FCFA';
+            const excerpt = document.getElementById('creation-excerpt').value.trim();
+            const fullText = document.getElementById('creation-fulltext').value.trim();
+
+            if (!title || !excerpt || !fullText) {
+                showToast('Champs requis', 'Remplissez le titre, l\'extrait et le texte avant de publier.', 'error');
+                return;
+            }
+
+            const newItem = {
+                id: 'cr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                type,
+                title,
+                price,
+                excerpt,
+                fullText,
+                createdAt: new Date().toISOString()
+            };
+
+            const items = loadCustomCreations();
+            items.unshift(newItem);
+            saveCustomCreations(items);
+            renderCustomCreations();
+
+            document.getElementById('creation-title').value = '';
+            document.getElementById('creation-excerpt').value = '';
+            document.getElementById('creation-fulltext').value = '';
+            updateWordCount();
+
+            showToast('Publié en ligne', `${typeLabel(type)} « ${title} » ajouté à votre catalogue.`, 'success');
+        }
+
+        function deleteCustomCreation(id) {
+            const items = loadCustomCreations().filter((item) => item.id !== id);
+            saveCustomCreations(items);
+            renderCustomCreations();
+            showToast('Supprimé', 'La création a été retirée de la liste.', 'info');
+        }
+
+        function openCustomCreationModal(id) {
+            const item = loadCustomCreations().find((entry) => entry.id === id);
+            if (!item) return;
+
+            document.getElementById('modal-subtitle').textContent = `${typeLabel(item.type)} • ${AUTHOR_CONFIG.name}`;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-body').innerHTML = `
+                <div class="font-body text-ink-800 leading-relaxed">${formatTextLines(item.fullText)}</div>
+                <p class="mt-4 font-serif italic text-sm text-gold-600">${escapeHtml(AUTHOR_CONFIG.writingSettings.defaultSignature)}</p>
+            `;
+
+            const buyBtn = document.getElementById('modal-buy-btn');
+            buyBtn.onclick = () => buyItemWhatsapp(`${typeLabel(item.type)} : ${item.title}`, item.price);
+
+            const modal = document.getElementById('excerpt-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function exportWorksJson() {
+            const payload = {
+                author: AUTHOR_CONFIG.name,
+                exportedAt: new Date().toISOString(),
+                creations: loadCustomCreations()
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'toliver-oeuvres-poemes-recueils.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Sauvegarde exportée', 'Fichier JSON téléchargé avec vos créations.', 'success');
+        }
+
+        function importWorksJson(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    const incoming = Array.isArray(data) ? data : (Array.isArray(data.creations) ? data.creations : []);
+                    if (!incoming.length) {
+                        showToast('Fichier vide', 'Aucune création trouvée dans ce fichier JSON.', 'error');
+                        return;
+                    }
+                    const current = loadCustomCreations();
+                    const existingIds = new Set(current.map((c) => c.id));
+                    const merged = [...current];
+                    incoming.forEach((entry) => {
+                        if (entry && entry.title && entry.fullText) {
+                            const normalized = {
+                                id: entry.id && !existingIds.has(entry.id) ? entry.id : 'cr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                                type: ['poem', 'work', 'collection'].includes(entry.type) ? entry.type : 'poem',
+                                title: String(entry.title),
+                                price: String(entry.price || '500 FCFA'),
+                                excerpt: String(entry.excerpt || String(entry.fullText).slice(0, 140)),
+                                fullText: String(entry.fullText),
+                                createdAt: entry.createdAt || new Date().toISOString()
+                            };
+                            merged.unshift(normalized);
+                        }
+                    });
+                    saveCustomCreations(merged);
+                    renderCustomCreations();
+                    showToast('Import réussi', `${incoming.length} élément(s) importé(s) dans votre atelier.`, 'success');
+                } catch (err) {
+                    showToast('Erreur de fichier', 'Impossible de lire ce fichier JSON.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        // Initialisation au chargement de la page
+        document.addEventListener('DOMContentLoaded', () => {
+            const mtnEl = document.getElementById('mtn-num');
+            const celtisEl = document.getElementById('celtis-num');
+            const vipPriceEl = document.getElementById('vip-price-display');
+            const bookPriceEl = document.getElementById('book-price-display');
+            const bundlePriceEl = document.getElementById('bundle-price-display');
+
+            if (mtnEl) mtnEl.textContent = AUTHOR_CONFIG.mtnMomoNumber;
+            if (celtisEl) celtisEl.textContent = AUTHOR_CONFIG.celtisCashNumber;
+            if (vipPriceEl) vipPriceEl.textContent = AUTHOR_CONFIG.vipPrice;
+            if (bookPriceEl) bookPriceEl.textContent = AUTHOR_CONFIG.bookPrice;
+            if (bundlePriceEl) bundlePriceEl.textContent = AUTHOR_CONFIG.poemBundlePrice;
+
+            const typeSelect = document.getElementById('creation-type');
+            if (typeSelect && AUTHOR_CONFIG.writingSettings.defaultGenre) {
+                typeSelect.value = AUTHOR_CONFIG.writingSettings.defaultGenre;
+            }
+            syncDefaultPrice();
+
+            const fullTextArea = document.getElementById('creation-fulltext');
+            if (fullTextArea) {
+                fullTextArea.addEventListener('input', updateWordCount);
+            }
+            updateWordCount();
+            renderCustomCreations();
+
+            // Compteur local de visites pour démonstration
+            let visits = parseInt(localStorage.getItem('toliver_visits') || '0', 10) + 1;
+            localStorage.setItem('toliver_visits', visits);
+            const visitEl = document.getElementById('visit-counter');
+            if (visitEl) visitEl.textContent = `${visits} visite${visits > 1 ? 's' : ''}`;
+
+            // Afficher l'URL actuelle dans l'espace monétisation
+            const urlEl = document.getElementById('current-site-url');
+            if (urlEl && window.location.href.startsWith('http')) {
+                urlEl.textContent = window.location.href;
+            }
+
+            // Vérifier si l'utilisateur a déjà déverrouillé l'accès
+            if (localStorage.getItem('toliver_vip_unlocked') === 'true') {
+                unlockWebsite(false);
+            }
+        });
+
+        // Action du lien "Configurer mes revenus pub →"
+        function unlockForDemoHint(event) {
+            if (event) event.preventDefault();
+            if (localStorage.getItem('toliver_vip_unlocked') !== 'true') {
+                localStorage.setItem('toliver_vip_unlocked', 'true');
+                unlockWebsite(false);
+            }
+            showToast('Espace Monétisation', 'Configurez vos liens rémunérés et bannières publicitaires ci-dessous.', 'info');
+            const target = document.getElementById('espace-monetisation');
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Fonction de notification élégante (remplace alert)
+        function showToast(title, message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-ink-900 text-cream-50 border-gold-400',
+                error: 'bg-red-950 text-red-100 border-red-500',
+                info: 'bg-ink-900 text-cream-50 border-cream-300'
+            };
+
+            const icons = {
+                success: '<i class="fa-solid fa-circle-check text-gold-400 text-lg"></i>',
+                error: '<i class="fa-solid fa-circle-exclamation text-red-400 text-lg"></i>',
+                info: '<i class="fa-solid fa-feather text-gold-400 text-lg"></i>'
+            };
+
+            toast.className = `pointer-events-auto p-4 rounded-2xl border shadow-xl flex items-start gap-3 transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.info}`;
+            toast.innerHTML = `
+                <div class="mt-0.5">${icons[type] || icons.info}</div>
+                <div class="flex-1">
+                    <h5 class="font-serif font-bold text-sm">${title}</h5>
+                    <p class="font-sans text-xs opacity-90 mt-0.5">${message}</p>
+                </div>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4200);
+        }
+
+        // Copier du texte dans le presse-papier (compatible iframe)
+        function copyText(text, label) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Copié !', `${label} copié dans votre presse-papier.`, 'success');
+        }
+
+        function copyCurrentUrl() {
+            const url = document.getElementById('current-site-url').textContent;
+            copyText(url, 'Le lien de votre site');
+        }
+
+        // Remplir le code de démonstration
+        function fillDemoCode() {
+            const input = document.getElementById('vip-code-input');
+            input.value = 'TOLIVER2026';
+            showToast('Code démo inséré', 'Cliquez sur "Déverrouiller" pour explorer le catalogue complet.', 'info');
+        }
+
+        // Vérification du Code d'Accès VIP
+        function verifyAccessCode(event) {
+            event.preventDefault();
+            const codeInput = document.getElementById('vip-code-input').value.trim().toUpperCase();
+            
+            if (AUTHOR_CONFIG.validAccessCodes.includes(codeInput)) {
+                localStorage.setItem('toliver_vip_unlocked', 'true');
+                unlockWebsite(true);
+            } else {
+                showToast('Code invalide', 'Ce code d\'accès n\'est pas reconnu. Demandez votre code à T.Oliver.', 'error');
+            }
+        }
+
+        // Déverrouiller l'interface du site
+        function unlockWebsite(notify = true) {
+            document.getElementById('paywall-gate').classList.add('hidden');
+            document.getElementById('unlocked-content').classList.remove('hidden');
+            
+            // Mettre à jour la barre supérieure
+            document.getElementById('status-dot').className = 'w-2 h-2 rounded-full bg-emerald-500';
+            document.getElementById('status-text').textContent = 'Accès VIP Actif';
+            
+            const headerBtn = document.getElementById('header-lock-btn');
+            headerBtn.innerHTML = '<i class="fa-solid fa-book-open text-gold-400"></i><span class="hidden sm:inline">Catalogue</span>';
+            headerBtn.onclick = () => {
+                document.getElementById('livre-vedette').scrollIntoView({ behavior: 'smooth' });
+            };
+
+            if (notify) {
+                showToast('Accès Déverrouillé', 'Bienvenue dans le salon littéraire privé de T.Oliver.', 'success');
+                document.getElementById('unlocked-content').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Verrouiller à nouveau le site
+        function lockWebsite() {
+            localStorage.removeItem('toliver_vip_unlocked');
+            document.getElementById('unlocked-content').classList.add('hidden');
+            document.getElementById('paywall-gate').classList.remove('hidden');
+            
+            document.getElementById('status-dot').className = 'w-2 h-2 rounded-full bg-amber-500 animate-pulse';
+            document.getElementById('status-text').textContent = 'Accès Restreint';
+            
+            const headerBtn = document.getElementById('header-lock-btn');
+            headerBtn.innerHTML = '<i class="fa-solid fa-key text-gold-400"></i><span class="hidden sm:inline">Entrer le Code</span>';
+            headerBtn.onclick = scrollToGate;
+
+            showToast('Session verrouillée', 'L\'accès privé a été reverrouillé.', 'info');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollToGate() {
+            const gate = document.getElementById('paywall-gate');
+            if (!gate.classList.contains('hidden')) {
+                gate.scrollIntoView({ behavior: 'smooth' });
+                document.getElementById('vip-code-input').focus();
+            }
+        }
+
+        // Demande d'approbation manuelle -> Redirige vers WhatsApp de l'auteur
+        function submitApprovalRequest(event) {
+            event.preventDefault();
+            const name = document.getElementById('req-name').value.trim();
+            const contact = document.getElementById('req-contact').value.trim();
+            const msg = document.getElementById('req-message').value.trim();
+
+            const whatsappText = `Bonjour T.Oliver,%0A%0AJe souhaite demander votre approbation pour accéder à votre espace littéraire privé.%0A*Nom :* ${encodeURIComponent(name)}%0A*Contact :* ${encodeURIComponent(contact)}%0A*Message :* ${encodeURIComponent(msg)}`;
+            
+            showToast('Demande préparée', 'Redirection vers WhatsApp pour validation par T.Oliver...', 'success');
+            setTimeout(() => {
+                window.open(`https://wa.me/${AUTHOR_CONFIG.whatsappNumber}?text=${whatsappText}`, '_blank');
+            }, 800);
+        }
+
+        // Confirmer le paiement VIP via WhatsApp
+        function orderVipWhatsapp() {
+            const text = `Bonjour T.Oliver,%0A%0AJe viens d'effectuer le règlement Mobile Money (${AUTHOR_CONFIG.vipPrice}) pour débloquer l'accès VIP à vos œuvres. Pouvez-vous me transmettre mon Code d'Accès ?`;
+            window.open(`https://wa.me/${AUTHOR_CONFIG.whatsappNumber}?text=${text}`, '_blank');
+        }
+
+        // Commander un livre ou un poème via WhatsApp
+        function buyItemWhatsapp(itemName, price) {
+            const text = `Bonjour T.Oliver,%0A%0AJe souhaite commander l'œuvre suivante depuis votre site officiel :%0A📖 *Œuvre :* ${encodeURIComponent(itemName)}%0A💰 *Tarif :* ${encodeURIComponent(price)}%0A%0AMerci de m'indiquer les modalités d'envoi.`;
+            window.open(`https://wa.me/${AUTHOR_CONFIG.whatsappNumber}?text=${text}`, '_blank');
+        }
+
+        // Gestion de la modale de lecture d'extrait
+        function openExcerptModal(key) {
+            const data = EXCERPTS[key];
+            if (!data) return;
+
+            document.getElementById('modal-subtitle').textContent = data.subtitle;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-body').innerHTML = data.content;
+            
+            const buyBtn = document.getElementById('modal-buy-btn');
+            buyBtn.onclick = () => buyItemWhatsapp(data.itemName, data.price);
+
+            const modal = document.getElementById('excerpt-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeExcerptModal() {
+            const modal = document.getElementById('excerpt-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Fermer la modale en cliquant à l'extérieur
+        document.getElementById('excerpt-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'excerpt-modal') closeExcerptModal();
+        });
+    </script>
+</body>
+</html>
